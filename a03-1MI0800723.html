@@ -1,0 +1,236 @@
+<html>
+	<head>
+		<style>
+			body { margin: 0; overflow: hidden; }
+			canvas { width: 100%; height: 100%; }
+		</style>
+		<script type="importmap">
+			{ "imports": {
+				"three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+			} }
+		</script>
+	</head>
+	<body>
+		<script type="module">
+		
+			import * as THREE from "three";
+			// кубчета във върховете на въображаем голям куб
+			
+			var renderer = new THREE.WebGLRenderer();
+			renderer.setSize( window.innerWidth, window.innerHeight );
+			renderer.setAnimationLoop( drawFrame );
+			document.body.appendChild( renderer.domElement );            
+            
+            var scene = new THREE.Scene();
+            scene.background = new THREE.Color( 0xF5F5DC );
+            var aspect = window.innerWidth/window.innerHeight;
+            var camera = new THREE.PerspectiveCamera( 50, aspect );
+            camera.position.set( -6, 8, 15 );
+            camera.lookAt( scene.position );
+
+            var floorGeometry = new THREE.BoxGeometry( 6, 1, 10);
+			var floorMaterial = new THREE.MeshPhongMaterial({color: 0x228B22});
+			var floor = new THREE.Mesh( floorGeometry, floorMaterial );
+			floor.position.set( 0, -2, 2);            
+            scene.add( floor ); 
+              
+            var boxGeometry = new THREE.BoxGeometry( 3, 3, 5);
+			var boxMaterial = new THREE.MeshPhongMaterial({color: 0xDEB887});
+			var box = new THREE.Mesh( boxGeometry, boxMaterial );
+			box.position.set( 0, 0, 0);              
+            scene.add( box );            
+              
+            
+            var doorGeometry = new THREE.BoxGeometry( 0.65, 1, 0.1);
+			var doorMaterial = new THREE.MeshPhongMaterial({color: 0x2F1B14});
+			var door = new THREE.Mesh( doorGeometry, doorMaterial );
+			door.position.set( 0, -0.95, 2.5);
+            scene.add( door );
+            
+            
+            var blueBlockGeometry = new THREE.BoxGeometry( 0.6, 1, 0.1);
+			var blueBlockMaterial = new THREE.MeshBasicMaterial({color: 0x4169E1, shininess: 100, specular: 0x4169E1});
+					
+            
+			var blueBlock1 = new THREE.Mesh( blueBlockGeometry, blueBlockMaterial );
+			blueBlock1.position.set( -1, 0.75, 2.475);
+            scene.add( blueBlock1 );
+            
+            var blueLight1 = new THREE.PointLight( 0x4169E1, 40 );
+            blueLight1.position.set( -1, 0.75, 2.6);
+            scene.add( blueLight1 );
+
+			var blueBlock2 = new THREE.Mesh( blueBlockGeometry, blueBlockMaterial );
+			blueBlock2.position.set( 0, 0.75, 2.475);
+            scene.add( blueBlock2 );
+
+            var blueLight2 = new THREE.PointLight( 0x4169E1, 40 );
+            blueLight2.position.set( 0, 0.75, 2.6);
+            scene.add( blueLight2 );
+
+			var blueBlock3 = new THREE.Mesh( blueBlockGeometry, blueBlockMaterial );
+			blueBlock3.position.set( 1, 0.75, 2.475);
+            scene.add( blueBlock3 );
+
+            var blueLight3 = new THREE.PointLight( 0x4169E1, 40 );
+            blueLight3.position.set( 1, 0.75, 2.6);
+            scene.add( blueLight3 );
+
+            var leftWindowGeometry = new THREE.BoxGeometry( 0.1, 1, 0.6);
+			var leftWindowMaterial = new THREE.MeshBasicMaterial({color: 0x4169E1, shininess: 100, specular: 0x4169E1});
+			
+			for (var i = 0; i < 5; i++) {
+				var leftWindow = new THREE.Mesh( leftWindowGeometry, leftWindowMaterial );
+				leftWindow.position.set( -1.475, 0.75, -2 + i);
+				scene.add( leftWindow );
+
+				var leftWindowLight = new THREE.PointLight( 0x4169E1, 5 );
+				leftWindowLight.position.set( -1.6, 0.75, -2 + i);
+				scene.add( leftWindowLight );
+			}
+
+            var rightWindowGeometry = new THREE.BoxGeometry( 0.1, 1, 0.6);
+			var rightWindowMaterial = new THREE.MeshBasicMaterial({color: 0x4169E1, shininess: 100, specular: 0x4169E1});
+			
+			for (var j = 0; j < 5; j++) {
+				var rightWindow = new THREE.Mesh( rightWindowGeometry, rightWindowMaterial );
+				rightWindow.position.set( 1.475, 0.75, -2 + j);
+				scene.add( rightWindow );
+
+				var rightWindowLight = new THREE.PointLight( 0x4169E1, 5 );
+				rightWindowLight.position.set( 1.6, 0.75, -2 + j);
+				scene.add( rightWindowLight );
+			}
+            
+            var leftTowerGeometry = new THREE.BoxGeometry( 0.5, 1.5, 0.5);
+			var leftTowerMaterial = new THREE.MeshPhongMaterial({color: 0x654321});
+			var tower1 = new THREE.Mesh( leftTowerGeometry, leftTowerMaterial );
+			tower1.position.set( 1.25, 2.25, 2.25);            
+            scene.add( tower1 );
+
+            var rightTowerGeometry = new THREE.BoxGeometry( 0.5, 1.5, 0.5);
+			var rightTowerMaterial = new THREE.MeshPhongMaterial({color: 0x654321});
+			var tower2 = new THREE.Mesh( rightTowerGeometry, rightTowerMaterial );
+			tower2.position.set( -1.25, 2.25, 2.25);            
+            scene.add( tower2 );            
+            
+            var geometry1 = new THREE.ConeGeometry( 0.35, 1.25, 4 );
+            var material1 = new THREE.MeshPhongMaterial({color: 0x36454F});
+            var pyramid1 = new THREE.Mesh(geometry1, material1 );
+            pyramid1.position.set( 1.25, 3.625, 2.25);
+            pyramid1.rotation.y = Math.PI / 4;
+            scene.add( pyramid1 );
+            
+            var geometry2 = new THREE.ConeGeometry( 0.35, 1.25, 4 );
+            var material2 = new THREE.MeshPhongMaterial({color: 0x36454F});
+            var pyramid2 = new THREE.Mesh(geometry2, material2 );
+            pyramid2.position.set( -1.25, 3.624, 2.25);
+            pyramid2.rotation.y = Math.PI / 4;
+            scene.add( pyramid2 );
+
+            var roofShape = new THREE.Shape();
+            roofShape.moveTo( -1.5, 0 );
+            roofShape.lineTo( 1.5, 0 );
+            roofShape.lineTo( 0, 1.5 );
+            roofShape.lineTo( -1.5, 0 );
+            
+            var extrudeSettings = {
+                depth: 5,
+                bevelEnabled: false
+            };
+                
+            var roofGeometry = new THREE.ExtrudeGeometry( roofShape, extrudeSettings );
+            var roofMaterial = new THREE.MeshPhongMaterial( {color: 0x654321} );
+            var roof = new THREE.Mesh( roofGeometry, roofMaterial );
+            roof.position.set( 0, 1.5, 2.5 );
+            roof.rotation.y = Math.PI / 1;
+            scene.add( roof );
+
+            var windowGeometry = new THREE.RingGeometry( 0.15, 0.35, 16 );
+            var windowMaterial = new THREE.MeshBasicMaterial( {color: 0x87CEEB, transparent: true, opacity: 0.7} );
+            var windowMesh = new THREE.Mesh( windowGeometry, windowMaterial );
+            windowMesh.position.set( 0, 2.45, 2.51 );
+            windowMesh.rotation.y = 0;
+            scene.add( windowMesh );
+
+            var frameGeometry = new THREE.RingGeometry( 0.35, 0.4, 16 );
+            var frameMaterial = new THREE.MeshPhongMaterial( {color: 0x8B4513} );
+            var frame = new THREE.Mesh( frameGeometry, frameMaterial );              
+            frame.position.set( 0, 2.45, 2.52 );
+            frame.rotation.y = 0;
+            scene.add( frame );
+
+            var windowLight = new THREE.PointLight( 0xFFE4B5, 80 );
+            windowLight.position.set( 0, 2.45, 2.3 );
+            scene.add( windowLight );
+
+            var windowGlow = new THREE.PointLight( 0xFFE4B5, 10 ); 
+            windowGlow.position.set( 0, 2.45, 2.8 );
+            scene.add( windowGlow );
+
+            var ambientLight = new THREE.AmbientLight( 0x404040, 0.4 );
+            scene.add( ambientLight );
+
+            var mainLight = new THREE.PointLight( 'white', 100 );
+            mainLight.position.set( 0, 8, 0 );
+            scene.add( mainLight );
+
+            var frontRightLight = new THREE.PointLight( 'white', 60 );
+            frontRightLight.position.set( 4, 6, 6 );
+            scene.add( frontRightLight );
+
+            var frontLeftLight = new THREE.PointLight( 'white', 60 );
+            frontLeftLight.position.set( -4, 6, 6 );
+            scene.add( frontLeftLight );
+
+            var backLight = new THREE.PointLight( 'white', 40 );
+            backLight.position.set( 0, 5, -6 );
+            scene.add( backLight );
+
+            var cylinderGeometry = new THREE.CylinderGeometry( 1, 1, 0.3, 16 );
+            var cylinderMaterial = new THREE.MeshPhongMaterial({color: 0x808080});
+            var cylinder = new THREE.Mesh( cylinderGeometry, cylinderMaterial );
+            cylinder.position.set( 0, -1.5, 5 );
+            scene.add( cylinder );
+
+            var drumGeometry = new THREE.CylinderGeometry( 0.25, 0.25, 0.35, 16 );
+            var drumMaterial = new THREE.MeshPhongMaterial({color: 0x2F2F2F, shininess: 80});
+            var drum = new THREE.Mesh( drumGeometry, drumMaterial );
+            drum.position.set( 0.2, -0.75, 4.8 );
+            drum.rotation.z = Math.PI / 2;
+            drum.rotation.y = Math.PI / 6;
+            scene.add( drum );
+
+            var barrelGeometry = new THREE.BoxGeometry( 0.7, 0.12, 0.12 );
+            var barrelMaterial = new THREE.MeshPhongMaterial({color: 0x1C1C1C, shininess: 100});
+            var barrel = new THREE.Mesh( barrelGeometry, barrelMaterial );
+            barrel.position.set( 0.5, -0.575, 4.65 );
+            barrel.rotation.y = Math.PI / 6;
+            scene.add( barrel );
+
+            var frontSightGeometry = new THREE.BoxGeometry( 0.03, 0.08, 0.03 );
+            var frontSightMaterial = new THREE.MeshPhongMaterial({color: 0xFF6347});
+            var frontSight = new THREE.Mesh( frontSightGeometry, frontSightMaterial );
+            frontSight.position.set( 0.75, -0.5, 4.5 );
+            frontSight.rotation.y = Math.PI / 6;
+            scene.add( frontSight );
+
+            var handleGeometry = new THREE.BoxGeometry( 0.25, 0.8, 0.25 );
+            var handleMaterial = new THREE.MeshPhongMaterial({color: 0x8B4513, shininess: 50});
+            var handle = new THREE.Mesh( handleGeometry, handleMaterial );
+            handle.position.set( -0.15, -1, 5 );
+            handle.rotation.z = -Math.PI / 5;
+            handle.rotation.y = Math.PI / 6;
+            scene.add( handle );
+
+			function drawFrame( t )
+			{
+				scene.rotation.y = t/1000;
+                scene.rotation.z = t/1000;
+                scene.rotation.x = t/1000;
+				renderer.render( scene, camera );
+			}
+			
+		</script>
+	</body>
+</html>
